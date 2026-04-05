@@ -15,7 +15,7 @@
                 "soft-rose": "#fff1f2",
                 "accent-pink": "#fb7185",
                 "deep-slate": "#1e293b",
-                "glass-white": "rgba(255, 255, 255, 0.8)"
+                "glass-white": "rgba(255, 255, 255, 0.7)"
               },
               fontFamily: {
                 "sans": ["Outfit", "sans-serif"],
@@ -28,32 +28,20 @@
     <style>
         html { scroll-behavior: smooth; }
         body { 
-            background: linear-gradient(135deg, #fff1f2 0%, #ffffff 50%, #f5f3ff 100%);
+            background: radial-gradient(circle at top right, #fff1f2, transparent),
+                        radial-gradient(circle at bottom left, #f5f3ff, transparent),
+                        #ffffff;
             min-height: 100vh;
         }
-        /* Custom Classes Fixed */
         .bento-card { 
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(12px);
-            border: 1px solid white;
-            border-radius: 2rem;
-            padding: 2rem;
-            transition: all 0.5s ease;
+            @apply bg-glass-white backdrop-blur-xl border border-white/60 rounded-[2.5rem] p-8 transition-all duration-500 shadow-sm; 
         }
         .bento-card:hover { 
-            box-shadow: 0 20px 25px -5px rgba(251, 113, 133, 0.1);
-            transform: translateY(-4px);
-            border-color: rgba(251, 113, 133, 0.2);
+            @apply shadow-xl shadow-accent-pink/5 -translate-y-2 border-accent-pink/30 bg-white/90; 
         }
         .nav-float { 
-            fixed; bottom: 2rem; left: 50%; transform: translateX(-50%);
-            background: rgba(30, 41, 59, 0.95);
-            backdrop-filter: blur(20px);
-            padding: 1rem 2rem;
-            border-radius: 9999px;
-            display: flex; gap: 2.5rem; align-items: center; z-index: 50;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%);
+            @apply bg-deep-slate/95 backdrop-blur-2xl px-10 py-5 rounded-full flex gap-10 items-center z-50 border border-white/10 shadow-2xl; 
         }
         .gradient-text { 
             background: linear-gradient(90deg, #fb7185, #db2777); 
@@ -62,157 +50,166 @@
         }
     </style>
 </head>
-<body class="font-sans text-deep-slate">
+<body class="font-sans text-deep-slate antialiased">
 
 <nav class="nav-float">
-    <a href="#home" class="text-white/60 hover:text-accent-pink transition-colors"><span class="material-symbols-outlined">home</span></a>
-    <a href="#about" class="text-white/60 hover:text-accent-pink transition-colors"><span class="material-symbols-outlined">person</span></a>
-    <a href="#projects" class="text-white/60 hover:text-accent-pink transition-colors"><span class="material-symbols-outlined">grid_view</span></a>
-    <a href="#contact" class="text-white/60 hover:text-accent-pink transition-colors"><span class="material-symbols-outlined">mail</span></a>
+    <a href="#home" class="text-white/50 hover:text-accent-pink transition-all transform hover:scale-110"><span class="material-symbols-outlined">home</span></a>
+    <a href="#about" class="text-white/50 hover:text-accent-pink transition-all transform hover:scale-110"><span class="material-symbols-outlined">person</span></a>
+    <a href="#projects" class="text-white/50 hover:text-accent-pink transition-all transform hover:scale-110"><span class="material-symbols-outlined">grid_view</span></a>
+    <a href="#contact" class="text-white/50 hover:text-accent-pink transition-all transform hover:scale-110"><span class="material-symbols-outlined">mail</span></a>
 </nav>
 
 <main class="max-w-7xl mx-auto px-6 py-12 lg:py-20">
     
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6" id="home">
-        <div class="lg:col-span-8 bento-card flex flex-col justify-center min-h-[380px]">
-            <div class="flex items-center gap-2 mb-6">
-                <span class="w-2 h-2 bg-accent-pink rounded-full animate-pulse"></span>
-                <span class="text-xs font-bold tracking-widest uppercase text-accent-pink">Available for New Projects</span>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8" id="home">
+        <div class="lg:col-span-8 bento-card flex flex-col justify-center min-h-[420px]">
+            <div class="flex items-center gap-3 mb-8">
+                <span class="relative flex h-3 w-3">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-pink opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-3 w-3 bg-accent-pink"></span>
+                </span>
+                <span class="text-[10px] font-black tracking-[0.3em] uppercase text-accent-pink">Available for New Projects</span>
             </div>
-            <h1 class="text-5xl md:text-7xl font-serif font-bold leading-[1.1] mb-6">
+            <h1 class="text-5xl md:text-8xl font-serif font-bold leading-[1.05] mb-8 tracking-tight">
                 Malaika Shahzad. <br/> 
                 <span class="gradient-text italic font-normal">Full Stack Dev.</span>
             </h1>
-            <p class="text-lg text-slate-500 max-w-lg leading-relaxed">
+            <p class="text-xl text-slate-500 max-w-xl leading-relaxed font-light">
                 BSCS Final Year student building high-performance web applications using PHP, MySQL, and modern frontend tools.
             </p>
         </div>
         
-        <div class="lg:col-span-4 bento-card bg-deep-slate text-white flex flex-col justify-between overflow-hidden relative">
-            <div class="absolute -right-10 -top-10 w-40 h-40 bg-accent-pink/20 blur-3xl rounded-full"></div>
+        <div class="lg:col-span-4 bento-card bg-deep-slate text-white flex flex-col justify-between overflow-hidden relative group">
+            <div class="absolute -right-10 -top-10 w-48 h-48 bg-accent-pink/20 blur-[80px] rounded-full group-hover:bg-accent-pink/30 transition-all duration-700"></div>
             <div class="z-10 flex justify-between items-start">
-                <span class="material-symbols-outlined text-4xl text-accent-pink">terminal</span>
-                <a href="https://github.com/Malaika-125" target="_blank" class="bg-white/10 p-3 rounded-full hover:bg-accent-pink transition-all">
-                    <span class="material-symbols-outlined">north_east</span>
+                <div class="p-4 bg-white/5 rounded-2xl backdrop-blur-md">
+                    <span class="material-symbols-outlined text-4xl text-accent-pink">terminal</span>
+                </div>
+                <a href="https://github.com/Malaika-125" target="_blank" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-white hover:text-deep-slate transition-all duration-500">
+                    <span class="material-symbols-outlined text-sm">north_east</span>
                 </a>
             </div>
             <div class="z-10">
-                <h3 class="text-2xl font-bold mb-2">My Open Source</h3>
-                <p class="text-white/40 text-sm">Check out my latest code repositories on GitHub.</p>
+                <h3 class="text-3xl font-bold mb-3 tracking-tight">Technical Lab</h3>
+                <p class="text-white/40 text-sm leading-relaxed">Check out my latest code repositories on GitHub.</p>
             </div>
         </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6" id="about">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8" id="about">
         <div class="lg:col-span-4 bento-card flex flex-col items-center justify-center text-center bg-white/40">
-            <div class="w-24 h-24 bg-gradient-to-tr from-rose-100 to-rose-50 rounded-3xl flex items-center justify-center mb-6 rotate-3">
-                <span class="material-symbols-outlined text-4xl text-accent-pink">female</span>
+            <div class="relative mb-8">
+                <div class="absolute inset-0 bg-accent-pink/20 blur-2xl rounded-full scale-150"></div>
+                <div class="relative w-24 h-24 bg-white rounded-3xl shadow-xl flex items-center justify-center rotate-6 hover:rotate-0 transition-transform duration-500 border border-rose-50">
+                    <span class="material-symbols-outlined text-5xl text-accent-pink">female</span>
+                </div>
             </div>
-            <h3 class="text-xl font-bold">About Me</h3>
-            <p class="text-sm text-slate-500 mt-2 px-4">Focused on bridging the gap between clinical backend logic and creative UI.</p>
+            <h3 class="text-2xl font-bold mb-2">About Me</h3>
+            <p class="text-sm text-slate-500 px-4 leading-relaxed font-light">Focused on bridging the gap between clinical backend logic and creative UI.</p>
         </div>
 
         <div class="lg:col-span-8 bento-card">
-            <h3 class="text-2xl font-bold mb-8 flex items-center gap-3">
-                <span class="material-symbols-outlined text-accent-pink">verified</span> 
+            <h3 class="text-2xl font-bold mb-10 flex items-center gap-4">
+                <span class="material-symbols-outlined text-accent-pink bg-rose-50 p-2 rounded-xl">verified</span> 
                 Core Expertise
             </h3>
-            <div class="flex flex-wrap gap-3">
-                <span class="px-6 py-2.5 bg-white rounded-2xl border border-rose-100 shadow-sm text-sm font-semibold hover:border-accent-pink transition-colors">PHP & MySQL</span>
-                <span class="px-6 py-2.5 bg-white rounded-2xl border border-rose-100 shadow-sm text-sm font-semibold hover:border-accent-pink transition-colors">React / Next.js</span>
-                <span class="px-6 py-2.5 bg-white rounded-2xl border border-rose-100 shadow-sm text-sm font-semibold hover:border-accent-pink transition-colors">Bootstrap 5</span>
-                <span class="px-6 py-2.5 bg-white rounded-2xl border border-rose-100 shadow-sm text-sm font-semibold hover:border-accent-pink transition-colors">Tailwind CSS</span>
-                <span class="px-6 py-2.5 bg-white rounded-2xl border border-rose-100 shadow-sm text-sm font-semibold hover:border-accent-pink transition-colors">Database Design</span>
-                <span class="px-6 py-2.5 bg-white rounded-2xl border border-rose-100 shadow-sm text-sm font-semibold hover:border-accent-pink transition-colors">REST APIs</span>
+            <div class="flex flex-wrap gap-4">
+                <div class="px-6 py-3 bg-white/50 rounded-2xl border border-rose-100 shadow-sm text-sm font-semibold hover:border-accent-pink hover:bg-white transition-all cursor-default">PHP & MySQL</div>
+                <div class="px-6 py-3 bg-white/50 rounded-2xl border border-rose-100 shadow-sm text-sm font-semibold hover:border-accent-pink hover:bg-white transition-all cursor-default">React / Next.js</div>
+                <div class="px-6 py-3 bg-white/50 rounded-2xl border border-rose-100 shadow-sm text-sm font-semibold hover:border-accent-pink hover:bg-white transition-all cursor-default">Bootstrap 5</div>
+                <div class="px-6 py-3 bg-white/50 rounded-2xl border border-rose-100 shadow-sm text-sm font-semibold hover:border-accent-pink hover:bg-white transition-all cursor-default">Tailwind CSS</div>
+                <div class="px-6 py-3 bg-white/50 rounded-2xl border border-rose-100 shadow-sm text-sm font-semibold hover:border-accent-pink hover:bg-white transition-all cursor-default">Database Design</div>
+                <div class="px-6 py-3 bg-white/50 rounded-2xl border border-rose-100 shadow-sm text-sm font-semibold hover:border-accent-pink hover:bg-white transition-all cursor-default">REST APIs</div>
             </div>
         </div>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6" id="projects">
         <div class="bento-card group flex flex-col">
-            <div class="mb-8 flex justify-between items-center">
-                <div class="p-3 bg-rose-50 rounded-2xl text-accent-pink">
-                    <span class="material-symbols-outlined">admin_panel_settings</span>
+            <div class="mb-12 flex justify-between items-center">
+                <div class="w-14 h-14 bg-rose-50 rounded-2xl flex items-center justify-center text-accent-pink group-hover:bg-accent-pink group-hover:text-white transition-all duration-500">
+                    <span class="material-symbols-outlined text-3xl">admin_panel_settings</span>
                 </div>
-                <span class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Backend System</span>
+                <span class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Backend</span>
             </div>
-            <h4 class="text-2xl font-bold mb-3">Management System</h4>
-            <p class="text-sm text-slate-500 mb-8 flex-grow">A professional administrative dashboard with robust PHP logic and secure MySQL database handling.</p>
-            <div class="flex items-center justify-between mt-auto">
-                <div class="flex gap-2">
-                    <span class="w-2 h-2 rounded-full bg-blue-400"></span>
-                    <span class="w-2 h-2 rounded-full bg-gray-200"></span>
+            <h4 class="text-2xl font-bold mb-4 tracking-tight">Management System</h4>
+            <p class="text-sm text-slate-500 mb-10 flex-grow font-light leading-relaxed">A professional administrative dashboard with robust PHP logic and secure MySQL database handling.</p>
+            <div class="flex items-center justify-between mt-auto pt-6 border-t border-slate-50">
+                <div class="flex -space-x-2">
+                    <div class="w-8 h-8 rounded-full bg-blue-400 border-2 border-white shadow-sm"></div>
+                    <div class="w-8 h-8 rounded-full bg-slate-200 border-2 border-white shadow-sm"></div>
                 </div>
-                <a href="https://github.com/Malaika-125" target="_blank" class="text-accent-pink font-bold text-xs uppercase tracking-widest flex items-center gap-2">
-                    Source <span class="material-symbols-outlined text-sm">link</span>
+                <a href="https://github.com/Malaika-125" target="_blank" class="text-accent-pink font-bold text-[10px] uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">
+                    Source <span class="material-symbols-outlined text-sm">arrow_forward</span>
                 </a>
             </div>
         </div>
 
         <div class="bento-card group flex flex-col">
-            <div class="mb-8 flex justify-between items-center">
-                <div class="p-3 bg-rose-50 rounded-2xl text-accent-pink">
-                    <span class="material-symbols-outlined">shopping_basket</span>
+            <div class="mb-12 flex justify-between items-center">
+                <div class="w-14 h-14 bg-rose-50 rounded-2xl flex items-center justify-center text-accent-pink group-hover:bg-accent-pink group-hover:text-white transition-all duration-500">
+                    <span class="material-symbols-outlined text-3xl">shopping_basket</span>
                 </div>
                 <span class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">E-Commerce</span>
             </div>
-            <h4 class="text-2xl font-bold mb-3">Grocery Store</h4>
-            <p class="text-sm text-slate-500 mb-8 flex-grow">Full-stack digital storefront with inventory tracking, cart functionality, and user management.</p>
-            <div class="flex items-center justify-between mt-auto">
-                <div class="flex gap-2">
-                    <span class="w-2 h-2 rounded-full bg-green-400"></span>
-                    <span class="w-2 h-2 rounded-full bg-gray-200"></span>
+            <h4 class="text-2xl font-bold mb-4 tracking-tight">Grocery Store</h4>
+            <p class="text-sm text-slate-500 mb-10 flex-grow font-light leading-relaxed">Full-stack digital storefront with inventory tracking, cart functionality, and user management.</p>
+            <div class="flex items-center justify-between mt-auto pt-6 border-t border-slate-50">
+                <div class="flex -space-x-2">
+                    <div class="w-8 h-8 rounded-full bg-green-400 border-2 border-white shadow-sm"></div>
+                    <div class="w-8 h-8 rounded-full bg-slate-200 border-2 border-white shadow-sm"></div>
                 </div>
-                <a href="https://github.com/Malaika-125" target="_blank" class="text-accent-pink font-bold text-xs uppercase tracking-widest flex items-center gap-2">
-                    Source <span class="material-symbols-outlined text-sm">link</span>
+                <a href="https://github.com/Malaika-125" target="_blank" class="text-accent-pink font-bold text-[10px] uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">
+                    Source <span class="material-symbols-outlined text-sm">arrow_forward</span>
                 </a>
             </div>
         </div>
 
         <div class="bento-card group flex flex-col">
-            <div class="mb-8 flex justify-between items-center">
-                <div class="p-3 bg-rose-50 rounded-2xl text-accent-pink">
-                    <span class="material-symbols-outlined">chair</span>
+            <div class="mb-12 flex justify-between items-center">
+                <div class="w-14 h-14 bg-rose-50 rounded-2xl flex items-center justify-center text-accent-pink group-hover:bg-accent-pink group-hover:text-white transition-all duration-500">
+                    <span class="material-symbols-outlined text-3xl">chair</span>
                 </div>
-                <span class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Frontend / UI</span>
+                <span class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Frontend</span>
             </div>
-            <h4 class="text-2xl font-bold mb-3">Furniture Web</h4>
-            <p class="text-sm text-slate-500 mb-8 flex-grow">A high-end, responsive landing page built with Bootstrap 5 focusing on aesthetics and layout precision.</p>
-            <div class="flex items-center justify-between mt-auto">
-                <div class="flex gap-2">
-                    <span class="w-2 h-2 rounded-full bg-purple-400"></span>
-                    <span class="w-2 h-2 rounded-full bg-gray-200"></span>
+            <h4 class="text-2xl font-bold mb-4 tracking-tight">Furniture Web</h4>
+            <p class="text-sm text-slate-500 mb-10 flex-grow font-light leading-relaxed">A high-end, responsive landing page built with Bootstrap 5 focusing on aesthetics and layout precision.</p>
+            <div class="flex items-center justify-between mt-auto pt-6 border-t border-slate-50">
+                <div class="flex -space-x-2">
+                    <div class="w-8 h-8 rounded-full bg-purple-400 border-2 border-white shadow-sm"></div>
+                    <div class="w-8 h-8 rounded-full bg-slate-200 border-2 border-white shadow-sm"></div>
                 </div>
-                <a href="https://github.com/Malaika-125" target="_blank" class="text-accent-pink font-bold text-xs uppercase tracking-widest flex items-center gap-2">
-                    Source <span class="material-symbols-outlined text-sm">link</span>
+                <a href="https://github.com/Malaika-125" target="_blank" class="text-accent-pink font-bold text-[10px] uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all">
+                    Source <span class="material-symbols-outlined text-sm">arrow_forward</span>
                 </a>
             </div>
         </div>
     </div>
 
-    <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6" id="contact">
-        <div class="lg:col-span-12 bento-card bg-white/60 text-center py-12">
-            <h2 class="text-4xl font-serif font-bold mb-8">Let's work <span class="italic text-accent-pink">together.</span></h2>
-            <div class="flex flex-wrap justify-center gap-10 mb-12">
-                <a href="mailto:meits9046@gmail.com" class="flex items-center gap-3 font-bold hover:text-accent-pink transition-all">
-                    <span class="material-symbols-outlined p-2 bg-white rounded-xl shadow-sm">mail</span> meits9046@gmail.com
+    <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6" id="contact">
+        <div class="lg:col-span-12 bento-card bg-deep-slate text-white text-center py-20 relative overflow-hidden group border-none">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-accent-pink/10 via-transparent to-transparent opacity-50"></div>
+            <h2 class="text-5xl font-serif font-bold mb-10 relative z-10 tracking-tight">Let's work <span class="italic text-accent-pink">together.</span></h2>
+            <div class="flex flex-wrap justify-center gap-10 mb-16 relative z-10">
+                <a href="mailto:meits9046@gmail.com" class="flex items-center gap-4 font-bold hover:text-accent-pink transition-all px-6 py-3 bg-white/5 rounded-2xl border border-white/10 hover:border-accent-pink/50">
+                    <span class="material-symbols-outlined">mail</span> meits9046@gmail.com
                 </a>
-                <a href="https://www.linkedin.com/in/malaika-shahzad-9aaa23363/" target="_blank" class="flex items-center gap-3 font-bold hover:text-accent-pink transition-all">
-                    <span class="material-symbols-outlined p-2 bg-white rounded-xl shadow-sm">link</span> LinkedIn
+                <a href="https://www.linkedin.com/in/malaika-shahzad-9aaa23363/" target="_blank" class="flex items-center gap-4 font-bold hover:text-accent-pink transition-all px-6 py-3 bg-white/5 rounded-2xl border border-white/10 hover:border-accent-pink/50">
+                    <span class="material-symbols-outlined">link</span> LinkedIn
                 </a>
-                <a href="https://github.com/Malaika-125" target="_blank" class="flex items-center gap-3 font-bold hover:text-accent-pink transition-all">
-                    <span class="material-symbols-outlined p-2 bg-white rounded-xl shadow-sm">code</span> GitHub
+                <a href="https://github.com/Malaika-125" target="_blank" class="flex items-center gap-4 font-bold hover:text-accent-pink transition-all px-6 py-3 bg-white/5 rounded-2xl border border-white/10 hover:border-accent-pink/50">
+                    <span class="material-symbols-outlined">code</span> GitHub
                 </a>
             </div>
-            <div class="pt-8 border-t border-rose-100 inline-block px-10">
-                <p class="text-[10px] font-bold uppercase tracking-[0.6em] text-slate-300">© 2026 Malaika Shahzad • Handcrafted with Code</p>
+            <div class="pt-10 border-t border-white/10 inline-block px-12 relative z-10">
+                <p class="text-[10px] font-bold uppercase tracking-[0.6em] text-white/30">© 2026 Malaika Shahzad • Handcrafted with Code</p>
             </div>
         </div>
     </div>
 
 </main>
 
-<div class="h-20"></div>
+<div class="h-24"></div>
 
 </body>
 </html>
