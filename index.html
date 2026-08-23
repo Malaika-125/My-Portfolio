@@ -1,115 +1,143 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- LinkedIn / Social Preview -->
-<meta property="og:title" content="Malaika Shahzad | Full Stack Developer Portfolio">
-<meta property="og:description" content="Check out my portfolio featuring PHP, React, MySQL projects and more.">
-<meta property="og:image" content="https://yourwebsite.netlify.app/images/portfolio-thumbnail.png">
-<meta property="og:url" content="https://yourwebsite.netlify.app">
-<meta property="og:type" content="website">
-
-<!-- Twitter optional -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Malaika Shahzad | Full Stack Developer Portfolio">
-<meta name="twitter:description" content="Check out my portfolio featuring PHP, React, MySQL projects and more.">
-<meta name="twitter:image" content="https://yourwebsite.netlify.app/images/portfolio-thumbnail.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Malaika Shahzad | Full Stack Portfolio</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@400;600;900&display=swap" rel="stylesheet">
+    <title>Malaika Shahzad | Full Stack Developer</title>
+
+    <meta property="og:title" content="Malaika Shahzad | Full Stack Developer Portfolio">
+    <meta property="og:description" content="Full Stack Developer specializing in PHP, React, MySQL, and scalable web architectures.">
+    <meta property="og:type" content="website">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
         :root {
             --bg-dark: #0f172a;
-            --card-bg: #1e293b;
+            --card-bg: rgba(30, 41, 59, 0.7);
             --primary: #818cf8;
             --accent: #2dd4bf;
             --white: #f8fafc;
             --text-muted: #94a3b8;
-            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --border-light: rgba(255, 255, 255, 0.08);
+            --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
-        body { font-family: 'Inter', sans-serif; background-color: var(--bg-dark); color: var(--white); line-height: 1.6; overflow-x: hidden; }
-
-        /* --- Navigation --- */
-        nav {
-            position: fixed; top: 0; width: 100%; padding: 1rem 10%;
-            display: flex; justify-content: space-between; align-items: center;
-            background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(15px);
-            z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.05);
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-dark); 
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(129, 140, 248, 0.12) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(45, 212, 191, 0.08) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--white); 
+            line-height: 1.6; 
+            overflow-x: hidden; 
         }
-        .logo { font-family: 'Poppins'; font-size: 1.6rem; font-weight: 900; color: var(--primary); }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 1.2rem 10%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(16px);
+            z-index: 1000; border-bottom: 1px solid var(--border-light);
+        }
+        .logo { font-family: 'Poppins'; font-size: 1.5rem; font-weight: 900; color: var(--primary); letter-spacing: -0.5px; }
         .nav-links { display: flex; list-style: none; gap: 2rem; }
         .nav-links a { text-decoration: none; color: var(--white); font-weight: 500; font-size: 0.9rem; transition: var(--transition); }
         .nav-links a:hover { color: var(--primary); }
 
-        /* --- Hero Section --- */
+        /* Hero Section */
         .hero {
             height: 100vh; display: flex; align-items: center; justify-content: center;
             text-align: center; padding: 0 5%;
-            background: radial-gradient(circle at 20% 30%, rgba(129, 140, 248, 0.1), transparent 40%);
         }
-        /* Name Bold Fix */
-        .hero h1 { font-family: 'Poppins'; font-size: clamp(2.5rem, 8vw, 5rem); font-weight: 900; line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -1px; }
-        .hero h1 span { color: var(--primary); font-weight: 900; }
-        .hero p { font-size: 1.1rem; color: var(--text-muted); max-width: 700px; margin: 0 auto 2.5rem; }
+        .hero h1 { font-family: 'Poppins'; font-size: clamp(2.8rem, 7vw, 4.8rem); font-weight: 900; line-height: 1.1; margin-bottom: 1.2rem; letter-spacing: -1px; }
+        .hero h1 span { color: var(--primary); }
+        .hero p { font-size: 1.15rem; color: var(--text-muted); max-width: 720px; margin: 0 auto 2.5rem; font-weight: 400; }
 
-        /* --- Section Shared --- */
-        section { padding: 80px 10%; }
+        /* Sections */
+        section { padding: 90px 10%; }
         .section-title { font-family: 'Poppins'; font-size: 2.2rem; font-weight: 800; margin-bottom: 3rem; text-align: center; }
-        .underline { width: 60px; height: 5px; background: var(--accent); margin: -2.5rem auto 4rem; border-radius: 10px; }
+        .underline { width: 50px; height: 4px; background: var(--accent); margin: -2.5rem auto 4rem; border-radius: 10px; }
 
-        /* --- Skills Section --- */
-        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 1rem; text-align: center; }
-        .skill-item { background: var(--card-bg); padding: 1.5rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05); transition: var(--transition); }
-        .skill-item:hover { transform: scale(1.05); border-color: var(--accent); }
-        .skill-item i { font-size: 2.2rem; color: var(--primary); margin-bottom: 0.8rem; display: block; }
+        /* Skills */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1.2rem; text-align: center; }
+        .skill-item { 
+            background: var(--card-bg); 
+            backdrop-filter: blur(12px);
+            padding: 1.5rem 1rem; 
+            border-radius: 16px; 
+            border: 1px solid var(--border-light); 
+            transition: var(--transition); 
+        }
+        .skill-item:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 10px 25px -5px rgba(45, 212, 191, 0.15); }
+        .skill-item i { font-size: 2rem; color: var(--primary); margin-bottom: 0.8rem; display: block; }
         .skill-item span { font-weight: 600; font-size: 0.85rem; }
 
-        /* --- Experience Section --- */
+        /* Experience */
         .exp-container { max-width: 800px; margin: 0 auto; position: relative; padding-left: 25px; border-left: 2px solid var(--primary); }
-        .exp-card { background: var(--card-bg); padding: 1.5rem; border-radius: 15px; margin-bottom: 2rem; position: relative; }
-        .exp-card::before { content: ''; position: absolute; left: -36px; top: 22px; width: 18px; height: 18px; background: var(--bg-dark); border: 4px solid var(--primary); border-radius: 50%; }
-        .exp-date { color: var(--accent); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; }
-        .exp-title { font-size: 1.3rem; margin: 0.5rem 0; color: var(--white); font-weight: 800; }
-
-        /* --- Project Cards --- */
-        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
-        .project-card {
-            background: var(--card-bg); padding: 2rem; border-radius: 20px;
-            border: 1px solid rgba(255,255,255,0.05); transition: var(--transition);
+        .exp-card { 
+            background: var(--card-bg); 
+            backdrop-filter: blur(12px);
+            padding: 1.8rem; 
+            border-radius: 16px; 
+            margin-bottom: 2rem; 
+            position: relative; 
+            border: 1px solid var(--border-light);
         }
-        .project-card:hover { transform: translateY(-8px); border-color: var(--primary); }
-        .tag { background: rgba(129, 140, 248, 0.1); color: var(--primary); padding: 4px 12px; border-radius: 50px; font-size: 0.7rem; font-weight: 700; margin-right: 5px; }
+        .exp-card::before { content: ''; position: absolute; left: -35px; top: 26px; width: 16px; height: 16px; background: var(--bg-dark); border: 3px solid var(--primary); border-radius: 50%; }
+        .exp-date { color: var(--accent); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .exp-title { font-size: 1.25rem; margin: 0.4rem 0; color: var(--white); font-weight: 800; }
 
-        /* --- Buttons --- */
-        .btn { padding: 0.9rem 2rem; border-radius: 50px; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; border: none; transition: var(--transition); font-size: 0.9rem; }
-        .btn-primary { background: var(--primary); color: var(--bg-dark); }
+        /* Projects */
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.8rem; }
+        .project-card {
+            background: var(--card-bg); 
+            backdrop-filter: blur(12px);
+            padding: 2rem; 
+            border-radius: 20px;
+            border: 1px solid var(--border-light); 
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .project-card:hover { transform: translateY(-8px); border-color: var(--primary); box-shadow: 0 15px 35px -10px rgba(129, 140, 248, 0.25); }
+        .tag { background: rgba(129, 140, 248, 0.12); color: var(--primary); padding: 4px 10px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; margin-right: 6px; margin-top: 6px; display: inline-block; }
+
+        /* Buttons */
+        .btn { padding: 0.85rem 1.8rem; border-radius: 50px; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; border: none; transition: var(--transition); font-size: 0.9rem; }
+        .btn-primary { background: var(--primary); color: #0f172a; }
+        .btn-primary:hover { background: #939bf4; transform: translateY(-2px); }
         .btn-outline { border: 2px solid var(--primary); color: var(--primary); background: transparent; }
+        .btn-outline:hover { background: rgba(129, 140, 248, 0.1); transform: translateY(-2px); }
 
-        /* --- MODAL --- */
-        #resumeModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); z-index: 2000; overflow-y: auto; padding: 20px; }
-        .modal-content { background: white; color: #1a202c; max-width: 800px; margin: 20px auto; padding: 40px; border-radius: 8px; position: relative; }
-        .close-btn { position: absolute; right: 15px; top: 10px; font-size: 2.2rem; cursor: pointer; color: #a0aec0; }
-        
-        /* Resume Text Fixes */
-        .res-header h1 { color: #000; font-size: 2rem; font-weight: 900; text-transform: uppercase; margin-bottom: 5px; text-align: center; }
-        .res-h2 { font-size: 1.1rem; color: #1a202c; border-bottom: 2px solid #e2e8f0; margin: 20px 0 10px; padding-bottom: 5px; text-transform: uppercase; font-weight: 900; }
+        /* Contact */
+        .contact-box { background: linear-gradient(135deg, var(--primary), #4f46e5); padding: 3.5rem 2rem; border-radius: 24px; text-align: center; color: #0f172a; }
 
-        /* --- Contact --- */
-        .contact-box { background: linear-gradient(135deg, var(--primary), #4f46e5); padding: 3rem 1.5rem; border-radius: 25px; text-align: center; color: var(--bg-dark); }
+        /* Modal & Resume */
+        #resumeModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 2000; overflow-y: auto; padding: 20px; }
+        .modal-content { background: #ffffff; color: #1e293b; max-width: 800px; margin: 30px auto; padding: 45px; border-radius: 12px; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); }
+        .close-btn { position: absolute; right: 20px; top: 15px; font-size: 2rem; cursor: pointer; color: #64748b; }
+        .res-header h1 { color: #0f172a; font-size: 2.2rem; font-weight: 900; text-transform: uppercase; letter-spacing: -0.5px; text-align: center; }
+        .res-h2 { font-size: 1.05rem; color: #0f172a; border-bottom: 2px solid #e2e8f0; margin: 22px 0 12px; padding-bottom: 4px; text-transform: uppercase; font-weight: 800; letter-spacing: 0.5px; }
+        .res-list { padding-left: 18px; font-size: 0.9rem; margin-top: 6px; }
+        .res-list li { margin-bottom: 4px; }
 
-        /* --- Responsiveness Fixes --- */
+        /* Animations */
+        [data-aos] { opacity: 0; transform: translateY(24px); transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+        .appear { opacity: 1; transform: translateY(0); }
+
+        /* Responsive */
         @media (max-width: 768px) {
             nav { padding: 1rem 5%; }
-            .nav-links { display: none; } /* Hide links on mobile for cleaner look */
-            section { padding: 60px 5%; }
-            .hero h1 { font-size: 2.8rem; }
-            .modal-content { padding: 25px 15px; }
-            .res-item { flex-direction: column; align-items: flex-start; gap: 5px; }
+            .nav-links { display: none; }
+            section { padding: 65px 5%; }
+            .modal-content { padding: 25px 20px; }
         }
 
         @media print {
@@ -118,84 +146,17 @@
             #resumeModal { position: absolute; left: 0; top: 0; width: 100%; background: white; }
             .close-btn, .btn { display: none !important; }
         }
-
-        [data-aos] { opacity: 0; transform: translateY(20px); transition: 0.6s ease-out; }
-        .appear { opacity: 1; transform: translateY(0); }
-        /* === NEW ANIMATIONS (SAFE ADDITIONS) === */
-
-/* Smooth Fade + Slide */
-[data-aos] {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.appear {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* Stagger delay */
-[data-aos]:nth-child(1) { transition-delay: 0.1s; }
-[data-aos]:nth-child(2) { transition-delay: 0.2s; }
-[data-aos]:nth-child(3) { transition-delay: 0.3s; }
-[data-aos]:nth-child(4) { transition-delay: 0.4s; }
-
-/* Card subtle floating */
-.project-card:hover,
-.skill-item:hover,
-.exp-card:hover {
-    transform: translateY(-10px) scale(1.02);
-}
-
-/* Soft glow on hover */
-.project-card:hover {
-    box-shadow: 0 15px 40px rgba(129, 140, 248, 0.25);
-}
-
-.skill-item:hover {
-    box-shadow: 0 10px 25px rgba(45, 212, 191, 0.2);
-}
-
-/* Button animation */
-.btn {
-    transition: all 0.3s ease;
-}
-
-.btn:hover {
-    transform: translateY(-2px) scale(1.03);
-}
-
-/* Hero smooth entrance */
-.hero h1 {
-    animation: fadeUp 1s ease forwards;
-}
-
-.hero p {
-    animation: fadeUp 1.2s ease forwards;
-}
-
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(40px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
     </style>
 </head>
 <body>
 
     <nav>
-        <div class="logo">Malaika</div>
+        <div class="logo">Malaika Shahzad</div>
         <ul class="nav-links">
             <li><a href="#home">Home</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Work</a></li>
+            <li><a href="#projects">Projects</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
     </nav>
@@ -203,89 +164,111 @@
     <section class="hero" id="home">
         <div data-aos>
             <h1>Malaika <span>Shahzad.</span></h1>
-            <p>BSCS Graduate from GCU Faisalabad. Full Stack Developer specializing in PHP, Laravel, React & Modern Web Architectures.</p>
-            <a href="#projects" class="btn btn-primary">See My Work</a>
+            <p>Full Stack Developer specializing in scalable PHP/Laravel backend architectures, modern React interfaces, and production-ready database systems.</p>
+            <a href="#projects" class="btn btn-primary">View Featured Projects</a>
         </div>
     </section>
 
-    <section id="skills" style="background: rgba(255,255,255,0.01);">
-        <h2 class="section-title" data-aos>Technical Skills</h2>
+    <section id="skills">
+        <h2 class="section-title" data-aos>Technical Expertise</h2>
         <div class="underline" data-aos></div>
         <div class="skills-grid" data-aos>
-            <div class="skill-item"><i class="fab fa-html5"></i><span>HTML5</span></div>
-            <div class="skill-item"><i class="fab fa-css3-alt"></i><span>CSS3</span></div>
-            <div class="skill-item"><i class="fab fa-js"></i><span>JavaScript</span></div>
-            <div class="skill-item"><i class="fab fa-php"></i><span>PHP</span></div>
+            <div class="skill-item"><i class="fab fa-php"></i><span>PHP / Laravel</span></div>
             <div class="skill-item"><i class="fab fa-react"></i><span>React.js</span></div>
-            <div class="skill-item"><i class="fas fa-database"></i><span>MySQL</span></div>
-            <div class="skill-item"><i class="fab fa-python"></i><span>Python</span></div>
-            <div class="skill-item"><i class="fab fa-git-alt"></i><span>Git</span></div>
+            <div class="skill-item"><i class="fab fa-js"></i><span>JavaScript (ES6+)</span></div>
+            <div class="skill-item"><i class="fas fa-database"></i><span>MySQL Architecture</span></div>
+            <div class="skill-item"><i class="fab fa-python"></i><span>Python / ARIMA</span></div>
+            <div class="skill-item"><i class="fas fa-network-wired"></i><span>REST APIs</span></div>
+            <div class="skill-item"><i class="fab fa-git-alt"></i><span>Git / Version Control</span></div>
+            <div class="skill-item"><i class="fab fa-bootstrap"></i><span>Tailwind / Bootstrap</span></div>
         </div>
     </section>
 
     <section id="experience">
-        <h2 class="section-title" data-aos>Work Experience</h2>
+        <h2 class="section-title" data-aos>Professional Journey</h2>
         <div class="underline" data-aos></div>
         <div class="exp-container" data-aos>
             <div class="exp-card">
                 <span class="exp-date">2024 - Present</span>
-                <h3 class="exp-title">Freelance Web Developer</h3>
-                <span style="color: var(--primary); font-weight: 600;">Self-Employed</span>
-                <p style="color: var(--text-muted); margin-top: 10px;">Delivering custom business solutions using PHP and React. Expert in responsive designs and clean database structures.</p>
+                <h3 class="exp-title">Freelance Full Stack Developer</h3>
+                <span style="color: var(--primary); font-weight: 600; font-size: 0.9rem;">Self-Employed</span>
+                <p style="color: var(--text-muted); margin-top: 10px; font-size: 0.92rem;">Engineering custom web platforms and API solutions for clients. Focused on clean code design, relational database schemas, and performance optimization.</p>
             </div>
             <div class="exp-card">
                 <span class="exp-date">2023 - 2024</span>
                 <h3 class="exp-title">Web Development Intern</h3>
-                <span style="color: var(--primary); font-weight: 600;">Tech Solutions Hub</span>
-                <p style="color: var(--text-muted); margin-top: 10px;">Focused on inventory management logic and frontend performance optimization.</p>
+                <span style="color: var(--primary); font-weight: 600; font-size: 0.9rem;">Tech Solutions Hub</span>
+                <p style="color: var(--text-muted); margin-top: 10px; font-size: 0.92rem;">Collaborated on backend inventory management architecture and enhanced frontend response times through client-side optimizations.</p>
             </div>
         </div>
     </section>
 
     <section id="projects">
-        <h2 class="section-title" data-aos>Recent Projects</h2>
+        <h2 class="section-title" data-aos>Featured Projects</h2>
         <div class="underline" data-aos></div>
         <div class="projects-grid">
             <div class="project-card" data-aos>
-                <h3 style="font-weight: 800;">Project Management System</h3>
-                <p style="font-size: 0.9rem; margin: 10px 0;">Role-based system with task automation and real-time monitoring.</p>
-                <div><span class="tag">PHP</span><span class="tag">MySQL</span></div>
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;">
+                        <h3 style="font-weight: 800; font-size: 1.15rem;">RetailIQ System</h3>
+                        <span class="tag" style="background: rgba(45, 212, 191, 0.15); color: var(--accent);">Featured</span>
+                    </div>
+                    <p style="font-size: 0.88rem; color: var(--text-muted);">Analytics engine with ARIMA-based sales forecasting, dynamic price optimization, and stock alert pipelines using a Service-Repository design pattern.</p>
+                </div>
+                <div style="margin-top: 15px;">
+                    <span class="tag">PHP</span><span class="tag">Python</span><span class="tag">MySQL</span><span class="tag">REST API</span>
+                </div>
             </div>
+
             <div class="project-card" data-aos>
-                <h3 style="font-weight: 800;">Grocery Web Application</h3>
-                <p style="font-size: 0.9rem; margin: 10px 0;">Full e-commerce experience with cart and inventory dashboard.</p>
-                <div><span class="tag">JS</span><span class="tag">Backend</span></div>
+                <div>
+                    <h3 style="font-weight: 800; font-size: 1.15rem; margin-bottom: 8px;">Role-Based Task Engine</h3>
+                    <p style="font-size: 0.88rem; color: var(--text-muted);">Secure multi-user management dashboard with automated assignment queues, activity logs, and granular permission controls.</p>
+                </div>
+                <div style="margin-top: 15px;">
+                    <span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Bootstrap</span>
+                </div>
             </div>
+
             <div class="project-card" data-aos>
-                <h3 style="font-weight: 800;">Furniture Studio UI</h3>
-                <p style="font-size: 0.9rem; margin: 10px 0;">Premium, high-fidelity gallery UI designed for product showcases.</p>
-                <div><span class="tag">Bootstrap</span><span class="tag">Design</span></div>
+                <div>
+                    <h3 style="font-weight: 800; font-size: 1.15rem; margin-bottom: 8px;">E-Commerce Web App</h3>
+                    <p style="font-size: 0.88rem; color: var(--text-muted);">Full-featured digital store equipped with dynamic cart management, real-time stock updating, and admin portal.</p>
+                </div>
+                <div style="margin-top: 15px;">
+                    <span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">REST API</span>
+                </div>
             </div>
+
             <div class="project-card" data-aos>
-                <h3 style="font-weight: 800;">RetailIQ (Final Year Project)</h3>
-                <p style="font-size: 0.9rem; margin: 10px 0;">Retail analytics system with sales forecasting (ARIMA), price optimization (regression) and rule-based stock alerts, built on a service-repository architecture.</p>
-                <div><span class="tag">PHP</span><span class="tag">Python</span><span class="tag">MySQL</span></div>
+                <div>
+                    <h3 style="font-weight: 800; font-size: 1.15rem; margin-bottom: 8px;">Furniture Showcase UI</h3>
+                    <p style="font-size: 0.88rem; color: var(--text-muted);">High-fidelity product catalog interface emphasizing modern visual design, responsive layouts, and performance optimization.</p>
+                </div>
+                <div style="margin-top: 15px;">
+                    <span class="tag">React.js</span><span class="tag">CSS Grid</span><span class="tag">UX Design</span>
+                </div>
             </div>
         </div>
     </section>
 
-    <section id="resume" style="background: rgba(255,255,255,0.02); text-align: center;">
-        <h2 class="section-title" data-aos>My Resume</h2>
+    <section id="resume" style="text-align: center;">
+        <h2 class="section-title" data-aos>Curriculum Vitae</h2>
         <div class="underline" data-aos></div>
         <div data-aos>
-            <button onclick="openModal()" class="btn btn-outline" style="margin-bottom: 10px;">View Resume</button>
-            <button onclick="window.print()" class="btn btn-primary"><i class="fas fa-download"></i> Save as PDF</button>
+            <button onclick="openModal()" class="btn btn-outline" style="margin-right: 10px;"><i class="fas fa-eye"></i> Preview Resume</button>
+            <button onclick="window.print()" class="btn btn-primary"><i class="fas fa-file-pdf"></i> Save as PDF</button>
         </div>
     </section>
 
     <section id="contact">
         <div class="contact-box" data-aos>
-            <h2 style="font-size: 2rem; font-weight: 900; margin-bottom: 1rem;">Let's Collaborate</h2>
-            <p>Open for Internships & Junior Developer roles.</p>
-            <div style="margin-top: 2rem; display: flex; justify-content: center; gap: 2rem; font-size: 1.5rem;">
-                <a href="https://github.com/Malaika-125" style="color:var(--bg-dark)"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/malaika-shahzad-9aaa23363/" style="color:var(--bg-dark)"><i class="fab fa-linkedin"></i></a>
-                <a href="mailto:meits9046@gmail.com" style="color:var(--bg-dark)"><i class="fas fa-envelope"></i></a>
+            <h2 style="font-size: 2rem; font-weight: 900; margin-bottom: 0.8rem;">Let's Build Something Together</h2>
+            <p style="font-weight: 500;">Open for Software Engineering opportunities & full-stack development roles.</p>
+            <div style="margin-top: 1.8rem; display: flex; justify-content: center; gap: 1.8rem; font-size: 1.6rem;">
+                <a href="https://github.com/Malaika-125" target="_blank" style="color:#0f172a"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/malaika-shahzad-9aaa23363/" target="_blank" style="color:#0f172a"><i class="fab fa-linkedin"></i></a>
+                <a href="mailto:meits9046@gmail.com" style="color:#0f172a"><i class="fas fa-envelope"></i></a>
             </div>
         </div>
     </section>
@@ -296,59 +279,72 @@
             <div id="printableArea">
                 <div class="res-header">
                     <h1>Malaika Shahzad</h1>
-                    <div style="text-align: center; font-size: 0.9rem; color: #4a5568;">meits9046@gmail.com | Faisalabad, Pakistan | BSCS GCUF</div>
+                    <div style="text-align: center; font-size: 0.88rem; color: #475569; margin-top: 4px;">
+                        meits9046@gmail.com | Faisalabad, Pakistan | BSCS GCUF
+                    </div>
                 </div>
 
-                <div class="res-h2">Objective</div>
-                <p style="font-size: 0.9rem;">Motivated Computer Science graduate from GCUF, dedicated to building scalable, user-focused web applications while continuously learning modern tech stacks.</p>
+                <div class="res-h2">Professional Summary</div>
+                <p style="font-size: 0.88rem; color: #334155;">Computer Science graduate with hands-on expertise in full-stack web architectures, specialized in PHP, modern JS frameworks, and relational databases. Proven track record in building custom RESTful APIs and enterprise-level analytics systems.</p>
 
                 <div class="res-h2">Education</div>
-                <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 0.95rem;"><span>BS Computer Science</span><span>2022 - 2026</span></div>
-                <span style="color: #718096; font-size: 0.85rem; font-style: italic;">Government College University Faisalabad (GCUF)</span>
+                <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.92rem;">
+                    <span>BS Computer Science</span>
+                    <span>2022 - 2026</span>
+                </div>
+                <span style="color: #64748b; font-size: 0.85rem;">Government College University Faisalabad (GCUF)</span>
 
-                <div class="res-h2">Final Year Project</div>
-                <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 0.95rem;"><span>RetailIQ &mdash; Retail Analytics System</span><span>2025 - 2026</span></div>
+                <div class="res-h2">Featured Capstone Project</div>
+                <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.92rem;">
+                    <span>RetailIQ &mdash; Inventory Analytics Platform</span>
+                    <span>2025 - 2026</span>
+                </div>
                 <ul class="res-list">
-                    <li>Built a full-stack retail analytics platform (PHP, Python, MySQL) with a teammate.</li>
-                    <li>Implemented ARIMA-based sales forecasting and regression-based price optimization.</li>
-                    <li>Designed rule-based stock alerts using a service-repository architecture.</li>
+                    <li>Engineered full-stack analytics platform utilizing PHP, Python, and MySQL.</li>
+                    <li>Integrated ARIMA algorithmic forecasting and regression models for price optimization.</li>
+                    <li>Designed service-repository pattern architecture for clean codebase management.</li>
                 </ul>
 
-                <div class="res-h2">Technical Skills</div>
+                <div class="res-h2">Technical Competencies</div>
                 <ul class="res-list">
-                    <li><strong>Languages:</strong> HTML5, CSS3, JavaScript, PHP, Python</li>
-                    <li><strong>Frameworks:</strong> React, Node.js, Bootstrap, Tailwind</li>
-                    <li><strong>Databases:</strong> MySQL, MongoDB</li>
+                    <li><strong>Languages:</strong> PHP, JavaScript (ES6+), Python, SQL, HTML5, CSS3</li>
+                    <li><strong>Frameworks & Tools:</strong> React.js, Bootstrap, Tailwind CSS, Git, GitHub</li>
+                    <li><strong>Database Systems:</strong> MySQL, Database Design & Query Optimization</li>
                 </ul>
 
-                <div class="res-h2">Work Experience</div>
-                <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 0.95rem;"><span>Freelance Developer</span><span>2024 - Present</span></div>
+                <div class="res-h2">Professional Experience</div>
+                <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.92rem;">
+                    <span>Freelance Software Developer</span>
+                    <span>2024 - Present</span>
+                </div>
                 <ul class="res-list">
-                    <li>Built 5+ custom web solutions for local clients.</li>
-                    <li>Focused on data security and UI performance.</li>
+                    <li>Delivered custom end-to-end web applications prioritizing secure authentication and database stability.</li>
+                    <li>Optimized page performance and responsive UI architectures across various screen dimensions.</li>
                 </ul>
 
                 <div class="res-h2">Languages</div>
-                <p style="font-size: 0.9rem;">Urdu (Native), English (Professional)</p>
+                <p style="font-size: 0.88rem; color: #334155;">English (Professional), Urdu (Native)</p>
             </div>
         </div>
     </div>
 
-    <footer style="text-align: center; padding: 2rem; opacity: 0.4; font-size: 0.8rem;">
-        &copy; 2026 Malaika Shahzad | Professional Portfolio
+    <footer style="text-align: center; padding: 2rem; opacity: 0.6; font-size: 0.82rem;">
+        &copy; 2026 Malaika Shahzad | Full Stack Engineer
     </footer>
 
     <script>
-     const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('appear');
-        }
-    });
-}, { threshold: 0.15 });
+        // Scroll Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('appear');
+                }
+            });
+        }, { threshold: 0.12 });
 
-document.querySelectorAll('[data-aos]').forEach(el => observer.observe(el));
+        document.querySelectorAll('[data-aos]').forEach(el => observer.observe(el));
 
+        // Modal Functionality
         function openModal() {
             document.getElementById("resumeModal").style.display = "block";
             document.body.style.overflow = "hidden";
